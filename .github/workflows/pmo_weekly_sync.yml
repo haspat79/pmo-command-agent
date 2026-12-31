@@ -27,44 +27,6 @@ jobs:
 
       - name: Generate PMO Executive PowerPoint Deck
         env:
-
-cd ~/pmo-command-agent
-source venv/bin/activate
-export GEMINI_API_KEY=AIzaSy_YOUR_KEY
-python eval.py
-python agent.py
-open reports/*_PMO_Executive_Deck.pptx
-
-cat << 'EOF' > .github/workflows/pmo_weekly_sync.yml
-name: Weekly PMO Executive Deck Generator
-
-on:
-  schedule:
-    - cron: '0 14 * * 1'
-  workflow_dispatch:
-
-jobs:
-  generate-pmo-deck:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v5
-
-      - name: Set up Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: '3.11'
-
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-
-      - name: Run PMO Guardrail & Dependency Evals
-        run: python eval.py
-
-      - name: Generate PMO Executive PowerPoint Deck
-        env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python agent.py
 
