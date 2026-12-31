@@ -68,13 +68,13 @@
       <div class="kpi-card"><div class="kpi-label">Leadership Asks</div><div class="kpi-val">2</div></div>
     </div>
     <div class="two-col">
-      <div class="exec-box"><h3>Program Synthesis & Critical Path Recovery</h3><p>Data Engineering delay on [INFRA-101] pushes LIMS v3 completion to Jan 12, causing a date collision with CompBio [BIO-204] due Jan 9. The team is deploying synthetic data mocking to pre-validate 80% of unit tests while requesting a Saturday maintenance window. Leadership approval is urgently required to assign backup ownership for [CLIN-402] ahead of Marcus&#x27;s absence on Jan 13-14.</p></div>
+      <div class="exec-box"><h3>Program Synthesis & Critical Path Recovery</h3><p>Data Engineering [INFRA-101] delay creates a critical path bottleneck for CompBio [BIO-204] and Clinical [CLIN-402]. CompBio is mitigating via synthetic testing to maintain the Jan 16 freeze date. Immediate VP approval for Saturday maintenance is required to recover the schedule and ensure CRO kit shipment.</p></div>
       <div class="callout-list"><div class="callout-card red">
               <div class="callout-title">Escalation #1</div>
-              <div class="callout-body">VP Engineering approval required for Saturday 4-hour maintenance window to recover 3 days on [INFRA-101].</div>
+              <div class="callout-body">VP Engineering: Approve 4-hour Saturday maintenance window for [INFRA-101] to recover 3 days.</div>
             </div><div class="callout-card red">
               <div class="callout-title">Escalation #2</div>
-              <div class="callout-body">Assign immediate backup owner for [CLIN-402] covering Marcus absence on Jan 13-14 [OWNER_TBD].</div>
+              <div class="callout-body">Program Lead: Assign backup owner for [CLIN-402] during Marcus&#x27;s absence (Jan 13-14).</div>
             </div></div>
     </div>
   </div>
@@ -83,18 +83,18 @@
 
 <div class="slide">
   <div class="slide-header">
-    <div><div class="kicker">Cross-Team Dependency Flow</div><div class="action-title">Data Engineering Bottleneck [INFRA-101] Cascades Into CompBio [BIO-204] and QA [QA-301]</div></div>
+    <div><div class="kicker">Cross-Team Dependency Flow</div><div class="action-title">CompBio Mitigates Schema Dependency via Synthetic Mock Data to Protect Jan 16 Milestone</div></div>
   </div>
   <div class="slide-body"><div class="dep-row">
               <div class="dep-card red">
                 <span class="badge red">INFRA-101</span>
-                <div class="dep-title">Data Engineering: Migrate LIMS v3 schema, revised due **2026-01-12**.</div>
-                <div class="dep-sub">Downstream Impact: Impacts CompBio [BIO-204] and QA [QA-301], threatening Clinical [CLIN-402].</div>
+                <div class="dep-title">Data Engineering, LIMS v3 Migration, Jan 12</div>
+                <div class="dep-sub">Downstream Impact: BIO-204 (CompBio) and QA-301 (QA) blocked</div>
               </div>
               <div class="dep-arrow">→</div>
               <div class="dep-card green">
                 <span class="badge green">UNBLOCKING PLAN</span>
-                <div class="dep-title">Execute Saturday maintenance window and use synthetic mock v3 schema by **Alex** on **2026-01-06**.</div>
+                <div class="dep-title">Execute Saturday maintenance window; Owner: Alex; Target: Jan 10</div>
               </div>
             </div></div>
   <div class="slide-footer"><span>CONFIDENTIAL — PMO EXECUTIVE REVIEW</span><span>Slide 2 of 4</span></div>
@@ -102,24 +102,24 @@
 
 <div class="slide">
   <div class="slide-header">
-    <div><div class="kicker">Program Risk & Issue Governance (RAID)</div><div class="action-title">Unassigned Marcus Absence [CLIN-402] Compounds Critical Path Date Collision on Jan 16</div></div>
+    <div><div class="kicker">Program Risk & Issue Governance (RAID)</div><div class="action-title">Clinical Biomarker Freeze at Risk Due to Missing Backup Coverage for Marcus</div></div>
   </div>
   <div class="slide-body">
     <table>
       <thead><tr><th style="width:110px;">Type</th><th style="width:110px;">Severity</th><th>Signal & Ticket Source</th><th>Mitigation Plan</th><th style="width:150px;">Owner</th></tr></thead>
       <tbody>
         <tr>
-          <td><span class="mono-tag">RISK</span></td>
+          <td><span class="mono-tag">ISSUE</span></td>
           <td><span class="badge red">HIGH</span></td>
-          <td>LIMS v3 migration [INFRA-101] delayed to Jan 12, colliding with CompBio [BIO-204] due Jan 9.</td>
-          <td>Run synthetic v3 schema for pre-validation and execute Saturday cutover.</td>
+          <td>LIMS v3 migration [INFRA-101] delayed to Jan 12, impacting downstream validation.</td>
+          <td>Run 4-hour Saturday maintenance window to recover 3 days.</td>
           <td><strong>Alex</strong></td>
         </tr>
         <tr>
-          <td><span class="mono-tag">ISSUE</span></td>
-          <td><span class="badge red">HIGH</span></td>
-          <td>Clinical biomarker freeze [CLIN-402] due Jan 16 has no backup owner while Marcus is out Jan 13-14.</td>
-          <td>Assign temporary proxy owner immediately.</td>
+          <td><span class="mono-tag">RISK</span></td>
+          <td><span class="badge amber">MEDIUM</span></td>
+          <td>Clinical Biomarker freeze [CLIN-402] at risk due to owner absence Jan 13-14.</td>
+          <td>Assign backup owner for [CLIN-402] by Jan 9.</td>
           <td><strong>[OWNER_TBD]</strong></td>
         </tr></tbody>
     </table>
@@ -129,11 +129,14 @@
 
 <div class="slide">
   <div class="slide-header">
-    <div><div class="kicker">Documented Decisions & Next-7-Day Execution</div><div class="action-title">Execute Saturday Maintenance Window and Approve Synthetic Schema Mocking to Salvage Timeline</div></div>
+    <div><div class="kicker">Documented Decisions & Next-7-Day Execution</div><div class="action-title">VP Engineering Approval Required for Saturday Maintenance Window to Recover Schedule</div></div>
   </div>
   <div class="slide-body"><div class="callout-list"><div class="callout-card green">
               <div class="callout-title">Decision / Action #1</div>
-              <div class="callout-body">Context: LIMS v3 delay blocks CompBio [BIO-204]. Decision: Use synthetic mock v3 schema starting Jan 6. Trade-off: Requires 1-day re-run on live data next week. Approvers: Priya &amp; Hasmukh.</div>
+              <div class="callout-body">CompBio [BIO-204] will use synthetic mock v3 schema to pre-validate 80% of tests (Approved: Priya/Hasmukh).</div>
+            </div><div class="callout-card green">
+              <div class="callout-title">Decision / Action #2</div>
+              <div class="callout-body">CompBio accepts 1-day re-run on live data post-migration to maintain timeline.</div>
             </div></div></div>
   <div class="slide-footer"><span>CONFIDENTIAL — PMO EXECUTIVE REVIEW</span><span>Slide 4 of 4</span></div>
 </div>
