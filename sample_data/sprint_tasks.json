@@ -1,0 +1,6 @@
+[
+  {"ticket_id": "INFRA-101", "team": "Data Engineering", "task": "Migrate LIMS database schema to v3", "status": "DELAYED", "due_date": "2026-01-12", "blocks": ["BIO-204", "QA-301"]},
+  {"ticket_id": "BIO-204", "team": "Computational Biology", "task": "Validate nf-core RNA-seq pipeline on v3 schema", "status": "BLOCKED", "due_date": "2026-01-09", "blocks": ["CLIN-402"]},
+  {"ticket_id": "CLIN-402", "team": "Clinical Biomarkers", "task": "Freeze Phase 2 biomarker analysis plan", "status": "AT_RISK", "due_date": "2026-01-16", "blocks": []},
+  {"ticket_id": "QA-301", "team": "Quality Assurance", "task": "Sign off audit trail validation report", "status": "NOT_STARTED", "due_date": "2026-01-14", "blocks": ["CLIN-402"]}
+]
