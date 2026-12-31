@@ -1,4 +1,4 @@
 # LIMS v3 Schema Delay Threatens Jan 16 Biomarker Freeze; Saturday Cutover Recovers 3 Days
 **Health:** YELLOW | **Eval:** ✅ PASSED (100% Verified Ticket Citations)
 
-Data Engineering delay on [INFRA-101] pushes LIMS v3 completion to Jan 12, causing a date collision with CompBio [BIO-204] due Jan 9. The team is deploying synthetic data mocking to pre-validate 80% of unit tests while requesting a Saturday maintenance window. Leadership approval is urgently required to assign backup ownership for [CLIN-402] ahead of Marcus's absence on Jan 13-14.
+Data Engineering [INFRA-101] delay creates a critical path bottleneck for CompBio [BIO-204] and Clinical [CLIN-402]. CompBio is mitigating via synthetic testing to maintain the Jan 16 freeze date. Immediate VP approval for Saturday maintenance is required to recover the schedule and ensure CRO kit shipment.
