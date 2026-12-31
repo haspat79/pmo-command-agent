@@ -6,6 +6,7 @@ from google import genai
 from google.genai import types
 from pmo_parser import analyze_dependency_collisions
 from ppt_builder import build_executive_pptx
+from html_deck_builder import build_executive_html_deck
 
 class DependencyAction(BaseModel):
     blocker_id: str = Field(description="Upstream ticket ID causing the block (e.g., 'INFRA-101').")
@@ -94,6 +95,8 @@ def run_pmo_agent():
     date_str = datetime.now().strftime("%Y-%m-%d")
     pptx_path = f"reports/{date_str}_PMO_Executive_Deck.pptx"
     build_executive_pptx(deck, parsed_tasks, pptx_path)
+    html_path = f"reports/{date_str}_PMO_Executive_Deck.html"
+    build_executive_html_deck(deck, parsed_tasks, eval_status, html_path)
 
     md_path = f"reports/{date_str}_PMO_Executive_Summary.md"
     with open(md_path, "w", encoding="utf-8") as f:
