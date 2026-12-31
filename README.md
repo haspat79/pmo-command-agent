@@ -1,8 +1,12 @@
-# PMO Program Intelligence & Executive Slide Deck Agent
+# PMO Program Intelligence & Reusable Claude Skill Suite
 
-A dual-mode AI agent built for Technical Program Management Offices (PMOs)—combining a **reusable Claude Skill (`SKILL.md`)** for team-wide no-code adoption with a **CI/CD-tested Python pipeline** that detects cross-team dependency collisions, enforces 100% ticket traceability, and automatically generates **boardroom-grade HTML slide decks and native PowerPoint (`.pptx`) files**.
+A dual-mode AI agent and skill library built for Technical Program Management Offices (PMOs)—combining **reusable Claude Skills (`SKILL.md`)** for team-wide no-code adoption with a **CI/CD-tested Python pipeline** that detects cross-team dependency collisions, enforces 100% ticket traceability, and generates boardroom-ready HTML & PowerPoint (`.pptx`) decks.
 
-## Key Features
-1. **Deterministic Dependency Collision Detector (`pmo_parser.py`):** Identifies upstream tasks whose revised due dates collide with downstream milestones (`INFRA-101` → `BIO-204` → `CLIN-402`).
-2. **Boardroom HTML & PowerPoint Deck Builders (`html_deck_builder.py` & `ppt_builder.py`):** Generates a 4-slide 16:9 widescreen HTML presentation (matching Claude Artifact visual polish) alongside a native `.pptx` file with action titles, KPI cards, left-accent Red/Amber/Green escalation callouts, and color-coded RAID tables.
-3. **Reusable Claude Skill (`skills/pmo-executive-deck/SKILL.md`) & CI/CD Evals (`eval.py`):** Enables no-code team adoption in Claude while gating weekly GitHub Actions runs behind automated ticket citation checks.
+## Reusable PMO Claude Skills (`/skills`)
+1. **[`pmo-executive-deck`](./skills/pmo-executive-deck/SKILL.md):** Converts raw sprint trackers and standup transcripts into executive status readouts, dependency unblocking plans, RAID logs, and decision records.
+2. **[`deliverable-readiness-gatekeeper`](./skills/deliverable-readiness-gatekeeper/SKILL.md):** Audits draft PRDs, technical RFCs, and launch checklists against a 100-point PMO Definition-of-Done rubric before stakeholder reviews.
+
+## Automated Python & CI/CD Pipeline
+1. **Multi-Source Tracker Ingestion (`pmo_parser.py`):** Pulls live issues from Jira Cloud or GitHub Issues (with automatic sample JSON fallback) and mathematically flags upstream tasks whose due dates collide with downstream milestones.
+2. **Boardroom HTML & PowerPoint Builders (`html_deck_builder.py` & `ppt_builder.py`):** Generates a 4-slide 16:9 widescreen HTML presentation and native `.pptx` file with action titles, KPI cards, left-accent RAG callouts, and color-coded RAID tables.
+3. **CI/CD Guardrail Evals (`eval.py`):** Gates automated GitHub Actions runs behind deterministic collision-detection and ticket-citation checks.
